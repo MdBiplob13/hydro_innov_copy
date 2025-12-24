@@ -1,0 +1,447 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// FOR ENGLISH WEB APP
+// ENUM FOR ORDER STATUS
+enum Status {
+  pending
+  onProcess
+  delivered
+}
+
+// ENUM FOR CUNSULTATIION STATUS
+enum Active {
+  pending
+  complete
+}
+
+// ORDER SCHEMA
+model orders {
+  id            Int    @id @default(autoincrement())
+  productId     Int?
+  productpolId  Int?
+  address       String
+  electricBill  Int
+  roofSize      Int
+  userFirstName String
+  userLastName  String
+  userEmail     String
+  userPhone     String
+  status        Status @default(pending)
+
+  product     products?    @relation(fields: [productId], references: [id])
+  productsPol productsPol? @relation(fields: [productpolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+// CONSULTATIONS
+model consultations {
+  id            Int    @id @default(autoincrement())
+  productId     Int?
+  productpolId  Int?
+  address       String
+  userFirstName String
+  userLastName  String
+  userEmail     String
+  userPhone     String
+  active        Active @default(pending)
+
+  product     products?    @relation(fields: [productId], references: [id])
+  productsPol productsPol? @relation(fields: [productpolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+// PRODUCT SCHEMA
+model products {
+  id            Int             @id @default(autoincrement())
+  title         String
+  subTitle      String
+  photo         String?         @default("")
+  pageId        Int?
+  page          page?           @relation(fields: [pageId], references: [id])
+  orders        orders[]
+  consultations consultations[]
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+// PAGE SCHEMA
+model page {
+  id             Int             @id @default(autoincrement())
+  title          String
+  slug           String          @unique
+  firstSection   firstSection?
+  secondSection  secondSection?
+  thirdSection   thirdSection?
+  fourthSection  fourthSection[]
+  fifthSection   fifthSection?
+  sixthSection   sixthSection[]
+  seventhSection seventhSection?
+  eighthSection  eighthSection?
+  ninethSection  ninethSection?
+  tenthSection   tenthSection[]
+  products       products[]
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model firstSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model secondSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model thirdSection {
+  id          Int    @id @default(autoincrement())
+  titleone    String
+  subtitleone String
+
+  titletwo    String
+  subtitletwo String
+
+  titlthree    String
+  subtitlthree String
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model fourthSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  tag      String
+  desc     String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model fifthSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model sixthSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model seventhSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model eighthSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  titleone    String
+  subtitleone String
+
+  titletwo    String
+  subtitletwo String
+
+  titlethree    String
+  subtitlethree String
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model ninethSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int  @unique
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model tenthSection {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pageId Int
+  page   page @relation(fields: [pageId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+// FOR POLISH WEB APP
+
+// PRODUCT SCHEMA
+model productsPol {
+  id        Int      @id @default(autoincrement())
+  title     String
+  subTitle  String
+  photo     String?  @default("")
+  pagepolId Int?
+  pagePol   pagePol? @relation(fields: [pagepolId], references: [id])
+
+  orders        orders[]
+  consultations consultations[]
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+// PAGE SCHEMA
+model pagePol {
+  id                Int                @id @default(autoincrement())
+  title             String
+  slug              String             @unique
+  firstSectionPol   firstSectionPol?
+  secondSectionPol  secondSectionPol?
+  thirdSectionPol   thirdSectionPol?
+  fourthSectionPol  fourthSectionPol[]
+  fifthSectionPol   fifthSectionPol?
+  sixthSectionPol   sixthSectionPol[]
+  seventhSectionPol seventhSectionPol?
+  eighthSectionPol  eighthSectionPol?
+  ninethSectionPol  ninethSectionPol?
+  tenthSectionPol   tenthSectionPol[]
+  productsPol       productsPol[]
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model firstSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int     @unique
+  pagePol   pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model secondSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int     @unique
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model thirdSectionPol {
+  id          Int    @id @default(autoincrement())
+  titleone    String
+  subtitleone String
+
+  titletwo    String
+  subtitletwo String
+
+  titlthree    String
+  subtitlthree String
+
+  pagepolId Int     @unique
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model fourthSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  tag      String
+  desc     String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model fifthSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int     @unique
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model sixthSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model seventhSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int     @unique
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model eighthSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  titleone    String
+  subtitleone String
+
+  titletwo    String
+  subtitletwo String
+
+  titlethree    String
+  subtitlethree String
+
+  pagepolId Int     @unique
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model ninethSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int     @unique
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}
+
+model tenthSectionPol {
+  id       Int     @id @default(autoincrement())
+  title    String
+  subtitle String
+  photo    String? @default("")
+  video    String? @default("")
+
+  pagepolId Int
+  page      pagePol @relation(fields: [pagepolId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(0)
+}

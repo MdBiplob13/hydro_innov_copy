@@ -1,0 +1,225 @@
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+} from "@/components/ui/sidebar";
+import { SignedIn, SignOutButton } from "@clerk/nextjs";
+import { ChevronRight, LogOut } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
+export default function AppSidebar() {
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <Link href={"/"}>
+          <abbr title="Home">
+            <Image
+              src={"/images/logo-b.png"}
+              alt="hydro-innov"
+              width={120}
+              height={100}
+            />
+          </abbr>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Pages</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {/* collapsible content pages start */}
+              <Collapsible className="group/collapsible">
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      Content Pages{" "}
+                      <ChevronRight className="ml-auto group-data-[state=open]/collapsible:rotate-90 transition-transform duration-300 ease-in-out" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                </SidebarMenuItem>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/water"}>
+                        <SidebarMenuSubButton>Water</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/solarpanels"}>
+                        <SidebarMenuSubButton>
+                          Solar Panels
+                        </SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/hvac"}>
+                        <SidebarMenuSubButton>HVAC</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
+              {/* collapsible content pages start */}
+              {/* collapsible content pages start */}
+              <Collapsible className="group/collapsible">
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      Content Pages Polish{" "}
+                      <ChevronRight className="ml-auto group-data-[state=open]/collapsible:rotate-90 transition-transform duration-300 ease-in-out" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                </SidebarMenuItem>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/waterpol"}>
+                        <SidebarMenuSubButton>Water</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/solarpanelspol"}>
+                        <SidebarMenuSubButton>
+                          Solar Panels
+                        </SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/hvacpol"}>
+                        <SidebarMenuSubButton>HVAC</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
+              {/* collapsible content pages start */}
+              {/* collapsible product pages start */}
+              <Collapsible className="group/collapsible">
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      Product Pages{" "}
+                      <ChevronRight className="ml-auto group-data-[state=open]/collapsible:rotate-90 transition-transform duration-300 ease-in-out" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                </SidebarMenuItem>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/water-products"}>
+                        <SidebarMenuSubButton>Water</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/solar-panels-products"}>
+                        <SidebarMenuSubButton>
+                          Solar Panels
+                        </SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/hvac-products"}>
+                        <SidebarMenuSubButton>HVAC</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
+              {/* collapsible product pages end */}
+              {/* collapsible product pages start */}
+              <Collapsible className="group/collapsible">
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                      Product Pages Polish{" "}
+                      <ChevronRight className="ml-auto group-data-[state=open]/collapsible:rotate-90 transition-transform duration-300 ease-in-out" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
+                </SidebarMenuItem>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/water-products-pol"}>
+                        <SidebarMenuSubButton>Water</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/solar-panels-products-pol"}>
+                        <SidebarMenuSubButton>
+                          Solar Panels
+                        </SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <Link href={"/dashboard/hvac-products-pol"}>
+                        <SidebarMenuSubButton>HVAC</SidebarMenuSubButton>
+                      </Link>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
+              {/* collapsible product pages end */}
+              {/* collapsible order pages start */}
+              <SidebarMenuItem>
+                <Link href={"/dashboard"}>
+                  <SidebarMenuButton>Orders</SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+              {/* collapsible order pages end */}
+              <SidebarMenuItem>
+                <Link href={"/dashboard/consultations"}>
+                  <SidebarMenuButton>Consultations</SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+              {/* collapsible consultation pages end */}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>
+              <SignedIn>
+                <LogOut />
+                <SignOutButton />
+              </SignedIn>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
