@@ -7,13 +7,12 @@ const inter = Inter({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-// IMPORTANT: Add proper metadata here
 export const metadata = {
   title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
   description: "Transforming water, solar energy, and HVAC systems with cutting-edge technology for a healthier, more sustainable tomorrow.",
   keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions",
   
-  // THIS IS THE KEY FIX - Add robots metadata
+  // ROBOTS METADATA (HTML meta tag - works with browsers)
   robots: {
     index: true,
     follow: true,
@@ -28,15 +27,15 @@ export const metadata = {
     },
   },
   
-  // Open Graph metadata for social media
+  // Open Graph
   openGraph: {
-    title: "Hydro Innov",
-    description: "Innovative water, solar, and HVAC solutions",
+    title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
+    description: "Transforming water, solar energy, and HVAC systems with cutting-edge technology",
     url: "https://hydroinnov.com",
     siteName: "Hydro Innov",
     images: [
       {
-        url: "https://hydroinnov.com/images/og-image.jpg", // Add this image
+        url: "/og-image.jpg", // Make sure this exists in /public folder
         width: 1200,
         height: 630,
         alt: "Hydro Innov - Innovative Solutions",
@@ -46,12 +45,25 @@ export const metadata = {
     type: "website",
   },
   
-  // Twitter metadata
+  // Twitter
   twitter: {
     card: "summary_large_image",
-    title: "Hydro Innov",
-    description: "Innovative water, solar, and HVAC solutions",
-    images: ["https://hydroinnov.com/images/og-image.jpg"],
+    title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
+    description: "Transforming water, solar energy, and HVAC systems",
+    images: ["/og-image.jpg"],
+  },
+  
+  // Additional metadata
+  authors: [{ name: "Hydro Innov" }],
+  publisher: "Hydro Innov",
+  generator: "Next.js",
+  referrer: "origin-when-cross-origin",
+  themeColor: "#ffffff",
+  colorScheme: "light",
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
   },
 };
 
@@ -59,18 +71,34 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {/* Remove duplicate sitemap links or keep just one */}
+        {/* Preconnect to important domains */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        
+        {/* Favicon */}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        
+        {/* Sitemap */}
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         
-        {/* Add canonical link */}
+        {/* Canonical - dynamic based on page would be better */}
         <link rel="canonical" href="https://hydroinnov.com" />
         
-        {/* Add viewport meta tag if not in globals.css */}
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        {/* Additional SEO tags */}
+        <meta name="language" content="English" />
+        <meta name="geo.region" content="US" />
+        <meta name="geo.placename" content="United States" />
+        <meta name="geo.position" content="39.8;-98.5" />
+        <meta name="ICBM" content="39.8, -98.5" />
+        
+        {/* Verification tags (if needed) */}
+        {/* <meta name="google-site-verification" content="your-verification-code" /> */}
+        {/* <meta name="msvalidate.01" content="your-bing-verification" /> */}
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}
-        <Toaster richColors />
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

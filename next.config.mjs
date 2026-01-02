@@ -4,20 +4,8 @@ const nextConfig = {
   images: {
     domains: ["res.cloudinary.com"],
   },
-  // Add these headers to ensure indexing
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-          },
-        ],
-      },
-    ];
-  },
+  // REMOVE the headers() function - let middleware handle headers
+  // Or keep it only if you're not using middleware for headers
 };
 
 export default nextConfig;
