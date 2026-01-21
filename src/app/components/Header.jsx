@@ -23,10 +23,40 @@ export default function Header() {
   const [isProductTwoLoading, setIsProductTwoLoading] = useState(false);
   const [isProductThreeLoading, setIsProductThreeLoading] = useState(false);
   const [error, setError] = useState();
+  
+  // product four data
+  const [productFourData, setProductFourData] = useState([
+    {
+      id: "1",
+      name: "Charging",
+      namePoland: "Ładowanie",
+      img:'/images/Mega-Menu-Shop-Charging.avif',
+    },
+    {
+      id: "2",
+      name: "Vehicle Accessories",
+      namePoland: "Aksesoria samochodowe",
+      img:'/images/Mega-Menu-Shop-Vehicle-Accessories.avif',
+    },
+    {
+      id: "3",
+      name: "Apparel",
+      namePoland: "Odzież",
+      img:'/images/Mega-Menu-Shop-Apparel.avif',
+    },
+    {
+      id: "4",
+      name: "Lifestyle",
+      namePoland: "Lifestyle",
+      img:'/images/Mega-Menu-Shop-Lifestyle.avif',
+    },
+
+  ]);
 
   // sidebar state
   const [isOpen, setIsOpen] = useState(false);
   const [lang, setLang] = useState("");
+  console.log("🚀 ~ Header ~ lang:", lang)
 
   useEffect(() => {
     // Check if the code is running in the browser (i.e., window is defined)
@@ -244,6 +274,28 @@ export default function Header() {
             HVAC
           </button>
         </Link>
+        
+        {/* shop button */}
+        <Link href={"/shop"}>
+          <button
+            onMouseEnter={() => {
+              setProductSpecify(4);
+              setIsHovered(true);
+              setLogo("/images/logo-b.png");
+            }}
+            onMouseLeave={() => {
+              setIsHovered(false);
+              if (isScrolled === false) {
+                setLogo("/images/logo-w.png");
+              }
+            }}
+            className={`${isHovered ? "text-black" : ""} ${
+              productsThree && "bg-slate-100"
+            } px-4 py-1 rounded hover:bg-slate-100 text-sm font-medium transition-colors duration-300 ease-in-out`}
+          >
+            Shop
+          </button>
+        </Link>
       </div>
       <div
         className={`absolute max-md:hidden left-0 right-0 top-0 w-full max-h-[650px] bg-white py-5 ${
@@ -415,6 +467,65 @@ export default function Header() {
                           {data?.title}
                         </span>
                         <Link href={"/hvac/order"}>
+                          <button className="text-sm font-medium text-black opacity-80 underline">
+                            {lang === "polish" ? "Zamów Teraz" : "Order Now"}
+                          </button>
+                        </Link>
+                      </div>
+                    </Link>
+                  );
+                })
+              )}
+            </div>
+          )
+        )}
+        {isProductThreeLoading ? (
+          <div className="max-w-[1000px] mx-auto w-full h-full grid grid-cols-4 gap-10 pt-5">
+            <Skeleton className="w-[200px] h-[200px] rounded-md" />
+            <Skeleton className="w-[200px] h-[200px] rounded-md" />
+            <Skeleton className="w-[200px] h-[200px] rounded-md" />
+            <Skeleton className="w-[200px] h-[200px] rounded-md" />
+          </div>
+        ) : (
+          productSpecify === 4 && (
+            <div
+              onMouseEnter={() => {
+                setIsHovered(true);
+                setProductsThree(true);
+                setLogo("/images/logo-b.png");
+              }}
+              onMouseLeave={() => {
+                setIsHovered(false);
+                setProductsThree(false);
+                if (isScrolled === false) {
+                  setLogo("/images/logo-w.png");
+                }
+              }}
+              className={`${
+                productSpecify === 4 ? "opacity-100" : "opacity-0"
+              } transition-all duration-500 ease-in-out w-full h-full pt-20 grid grid-cols-4 max-xl:grid-cols-3 items-center gap-10 overflow-y-auto lg:max-w-[1000px] lg:mx-auto`}
+            >
+              {error ? (
+                <div className="h-full flex items-center justify-center text-black">
+                  {error}
+                </div>
+              ) : (
+                productFourData?.map((data, i) => {
+                  return (
+                    <Link key={i} href={"/shop"}>
+                      <div className={`flex flex-col items-center gap-2`}>
+                        <Image
+                          src={data?.img}
+                          alt=""
+                          width={120}
+                          height={90}
+                          className="rounded-md"
+                          loading="eager"
+                        />
+                        <span className="text-nowrap text-lg font-medium text-black">
+                          {lang === "polish" ? data?.namePoland :data?.name}
+                        </span>
+                        <Link href={"/shop"}>
                           <button className="text-sm font-medium text-black opacity-80 underline">
                             {lang === "polish" ? "Zamów Teraz" : "Order Now"}
                           </button>
