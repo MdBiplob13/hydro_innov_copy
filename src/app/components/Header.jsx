@@ -275,27 +275,7 @@ export default function Header() {
           </button>
         </Link>
         
-        {/* shop button */}
-        <Link href={"/shop"}>
-          <button
-            onMouseEnter={() => {
-              setProductSpecify(4);
-              setIsHovered(true);
-              setLogo("/images/logo-b.png");
-            }}
-            onMouseLeave={() => {
-              setIsHovered(false);
-              if (isScrolled === false) {
-                setLogo("/images/logo-w.png");
-              }
-            }}
-            className={`${isHovered ? "text-black" : ""} ${
-              productsThree && "bg-slate-100"
-            } px-4 py-1 rounded hover:bg-slate-100 text-sm font-medium transition-colors duration-300 ease-in-out`}
-          >
-            Shop
-          </button>
-        </Link>
+        
       </div>
       <div
         className={`absolute max-md:hidden left-0 right-0 top-0 w-full max-h-[650px] bg-white py-5 ${
