@@ -1,0 +1,145 @@
+[
+  {
+    "id": "bs",
+    "title": "Best Sellers",
+    "polishTitle": "Bestsellery",
+    "items": [
+      {
+        "id": "bs1",
+        "title": "Tesla Plaid Pickleball Paddle",
+        "polishTitle": "Rakieta do pickleball Tesla Plaid",
+        "price": "$350",
+        "badge": "Out Of Stock",
+        "polishBadge": "Wyprzedane",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1601933470928-c1f9c9bbdc5c?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1612874742286-47b9edcc8d7a?w=900&auto=format&fit=crop"
+        ]
+      },
+      {
+        "id": "bs2",
+        "title": "Tesla Wireless Charger",
+        "polishTitle": "Ładowarka bezprzewodowa Tesla",
+        "price": "$65",
+        "badge": "New",
+        "polishBadge": "Nowość",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1602526432604-029a709e131c?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=900&auto=format&fit=crop&crop=top"
+        ]
+      },
+      {
+        "id": "bs3",
+        "title": "Tesla Model S for Kids",
+        "polishTitle": "Tesla Model S dla dzieci",
+        "price": "$599",
+        "badge": "",
+        "polishBadge": "",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1624975390984-7f85f6b7c3f5?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1624975391102-3c4f1d9c4b35?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900&auto=format&fit=crop&crop=right"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bg",
+    "title": "Bags",
+    "polishTitle": "Torby",
+    "items": [
+      {
+        "id": "bg1",
+        "title": "Tesla Core Backpack",
+        "polishTitle": "Plecak Tesla Core",
+        "price": "$185",
+        "badge": "",
+        "polishBadge": "",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1559190394-df5a28aab5c5?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1585916420730-d7f95e942d43?w=900&auto=format&fit=crop"
+        ]
+      },
+      {
+        "id": "bg2",
+        "title": "Tesla Travel Kit",
+        "polishTitle": "Zestaw podróżny Tesla",
+        "price": "$75",
+        "badge": "",
+        "polishBadge": "",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1580910873845-53c35f65c97f?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1601924582970-9238bcb495d9?w=900&auto=format&fit=crop"
+        ]
+      },
+      {
+        "id": "bg3",
+        "title": "Cybertruck Elevate Backpack",
+        "polishTitle": "Plecak Cybertruck Elevate",
+        "price": "$195",
+        "badge": "Out Of Stock",
+        "polishBadge": "Wyprzedane",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1585916420730-d7f95e942d43?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1559190394-df5a28aab5c5?w=900&auto=format&fit=crop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dw",
+    "title": "Drinkware",
+    "polishTitle": "Naczynia do picia",
+    "items": [
+      {
+        "id": "dw1",
+        "title": "Tesla Cyberhammer Bottle",
+        "polishTitle": "Butelka Tesla Cyberhammer",
+        "price": "$45",
+        "badge": "Best Seller",
+        "polishBadge": "Bestseller",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=900&auto=format&fit=crop&crop=top"
+        ]
+      },
+      {
+        "id": "dw2",
+        "title": "Tesla Coffee Mug",
+        "polishTitle": "Kubek do kawy Tesla",
+        "price": "$35",
+        "badge": "",
+        "polishBadge": "",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1577937927131-a7a8a81061e5?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=900&auto=format&fit=crop&crop=bottom"
+        ]
+      },
+      {
+        "id": "dw3",
+        "title": "Tesla Stainless Steel Tumbler",
+        "polishTitle": "Kubek termiczny stalowy Tesla",
+        "price": "$55",
+        "badge": "New",
+        "polishBadge": "Nowość",
+        "imageArray": [
+          "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=900&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&auto=format&fit=crop&crop=left"
+        ]
+      }
+    ]
+  }
+]
