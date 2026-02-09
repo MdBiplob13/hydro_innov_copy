@@ -315,7 +315,12 @@ export default function Header() {
               ) : (
                 productOneData?.map((data, i) => {
                   return (
-                    <Link key={i} href={"/water/order"}>
+                    <Link
+                      key={i}
+                      href={`/water/${data?.title
+                        ?.toLowerCase()
+                        .replace(/\s+/g, "-")}`}
+                    >
                       <div className={`flex flex-col items-center gap-2`}>
                         <Image
                           src={data?.photo}
@@ -372,7 +377,18 @@ export default function Header() {
               ) : (
                 productTwoData?.map((data, i) => {
                   return (
-                    <Link key={i} href={"/solarpanels/order"}>
+                    <Link
+                      key={i}
+                      href={
+                        lang === "polish"
+                          ? `/solarpanels/polish/${data?.title
+                              ?.toLowerCase()
+                              .replace(/\s+/g, "-")}`
+                          : `/solarpanels/${data?.title
+                              ?.toLowerCase()
+                              .replace(/\s+/g, "-")}`
+                      }
+                    >
                       <div className={`flex flex-col items-center gap-2`}>
                         <Image
                           src={data?.photo}
@@ -433,11 +449,15 @@ export default function Header() {
                   return (
                     <Link
                       key={i}
-                      href={lang === "polish" ? `/hvac/polish/${data?.title
-                        ?.toLowerCase()
-                        .replace(/\s+/g, "-")}` : `/hvac/${data?.title
-                        ?.toLowerCase()
-                        .replace(/\s+/g, "-")}`}
+                      href={
+                        lang === "polish"
+                          ? `/hvac/polish/${data?.title
+                              ?.toLowerCase()
+                              .replace(/\s+/g, "-")}`
+                          : `/hvac/${data?.title
+                              ?.toLowerCase()
+                              .replace(/\s+/g, "-")}`
+                      }
                     >
                       <div className={`flex flex-col items-center gap-2`}>
                         <Image
@@ -464,7 +484,6 @@ export default function Header() {
             </div>
           )
         )}
-        
       </div>
       <div className="max-xl:hidden">
         <DropdownMenu>

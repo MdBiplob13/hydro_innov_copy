@@ -1,28 +1,14 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+// middleware.js
 import { NextResponse } from "next/server";
 
-// ONLY routes that truly require auth
-const isProtectedRoute = createRouteMatcher([
-  "/dashboard(.*)",
-  "/admin(.*)",
-  "/account(.*)",
-  "/profile(.*)",
-  "/settings(.*)",
-  "/user(.*)",
-]);
-
-export default clerkMiddleware(async (auth, req) => {
-  // If route is protected, enforce auth
-  if (isProtectedRoute(req)) {
-    await auth.protect();
-  }
-
-  // Let Next.js handle response & headers
+export function middleware(request) {
+  // Add any custom middleware logic here if needed
   return NextResponse.next();
-});
+}
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|monitoring).*)",
+    // Apply middleware to these routes if needed
+    // "/dashboard/:path*",
   ],
 };

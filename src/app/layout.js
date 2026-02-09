@@ -4,18 +4,14 @@ import { Toaster } from "sonner";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["100","200","300","400","500","600","700","800","900"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata = {
   metadataBase: new URL("https://hydroinnov.com"),
-
   title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-  description:
-    "Transforming water, solar energy, and HVAC systems with cutting-edge technology for a healthier, more sustainable tomorrow.",
-  keywords:
-    "water filtration, solar panels, HVAC systems, renewable energy, home solutions",
-
+  description: "Transforming water, solar energy, and HVAC systems with cutting-edge technology for a healthier, more sustainable tomorrow.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions",
   robots: {
     index: true,
     follow: true,
@@ -27,11 +23,9 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-
   openGraph: {
     title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-    description:
-      "Transforming water, solar energy, and HVAC systems with cutting-edge technology",
+    description: "Transforming water, solar energy, and HVAC systems with cutting-edge technology",
     url: "https://hydroinnov.com",
     siteName: "Hydro Innov",
     images: [
@@ -45,12 +39,10 @@ export const metadata = {
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-    description:
-      "Transforming water, solar energy, and HVAC systems",
+    description: "Transforming water, solar energy, and HVAC systems",
     images: ["/og-image.jpg"],
   },
 };
