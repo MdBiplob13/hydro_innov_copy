@@ -18,7 +18,6 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { SignedIn, SignOutButton } from "@clerk/nextjs";
 import { ChevronRight, LogOut } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
