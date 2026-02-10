@@ -75,90 +75,90 @@ export default function Header() {
     }
   }, []);
 
-  const fetchProductData = async () => {
-    if (!lang) return; // Do not fetch if lang is not set yet
-    setIsProductOneLoading(true);
-    try {
-      const response = await fetch(
-        `/api/dashboard/${lang === "polish" ? "productpol" : "product"}?${
-          lang === "polish" ? "pagepolId" : "pageId"
-        }=1`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch product data");
-      }
-
-      const data = await response.json();
-
-      if (data.status === "Success" && Array.isArray(data.data)) {
-        setProductOneData(data.data); // Set products if response is valid
-      } else {
-        setError("Failed to load products");
-      }
-    } catch (error) {
-      setError(error.message); // Handle error
-    } finally {
-      setIsProductOneLoading(false); // Set loading false after fetching
-    }
-  };
-  const fetchProductDataTwo = async () => {
-    if (!lang) return; // Do not fetch if lang is not set yet
-    setIsProductTwoLoading(true);
-    try {
-      const response = await fetch(
-        `/api/dashboard/${lang === "polish" ? "productpol" : "product"}?${
-          lang === "polish" ? "pagepolId" : "pageId"
-        }=2`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch product data");
-      }
-
-      const data = await response.json();
-
-      if (data.status === "Success" && Array.isArray(data.data)) {
-        setProductTwoData(data.data); // Set products if response is valid
-      } else {
-        setError("Failed to load products");
-      }
-    } catch (error) {
-      setError(error.message); // Handle error
-    } finally {
-      setIsProductTwoLoading(false); // Set loading false after fetching
-    }
-  };
-  const fetchProductDataThree = async () => {
-    if (!lang) return; // Do not fetch if lang is not set yet
-    setIsProductThreeLoading(true);
-    try {
-      const response = await fetch(
-        `/api/dashboard/${lang === "polish" ? "productpol" : "product"}?${
-          lang === "polish" ? "pagepolId" : "pageId"
-        }=3`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch product data");
-      }
-
-      const data = await response.json();
-
-      if (data.status === "Success" && Array.isArray(data.data)) {
-        setProductThreeData(data.data); // Set products if response is valid
-      } else {
-        setError("Failed to load products");
-      }
-    } catch (error) {
-      setError(error.message); // Handle error
-    } finally {
-      setIsProductThreeLoading(false); // Set loading false after fetching
-    }
-  };
-
   // Fetch product data when the component mounts or when lang changes
   useEffect(() => {
+    const fetchProductData = async () => {
+      if (!lang) return; // Do not fetch if lang is not set yet
+      setIsProductOneLoading(true);
+      try {
+        const response = await fetch(
+          `/api/dashboard/${lang === "polish" ? "productpol" : "product"}?${
+            lang === "polish" ? "pagepolId" : "pageId"
+          }=1`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch product data");
+        }
+
+        const data = await response.json();
+
+        if (data.status === "Success" && Array.isArray(data.data)) {
+          setProductOneData(data.data); // Set products if response is valid
+        } else {
+          setError("Failed to load products");
+        }
+      } catch (error) {
+        setError(error.message); // Handle error
+      } finally {
+        setIsProductOneLoading(false); // Set loading false after fetching
+      }
+    };
+    const fetchProductDataTwo = async () => {
+      if (!lang) return; // Do not fetch if lang is not set yet
+      setIsProductTwoLoading(true);
+      try {
+        const response = await fetch(
+          `/api/dashboard/${lang === "polish" ? "productpol" : "product"}?${
+            lang === "polish" ? "pagepolId" : "pageId"
+          }=2`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch product data");
+        }
+
+        const data = await response.json();
+
+        if (data.status === "Success" && Array.isArray(data.data)) {
+          setProductTwoData(data.data); // Set products if response is valid
+        } else {
+          setError("Failed to load products");
+        }
+      } catch (error) {
+        setError(error.message); // Handle error
+      } finally {
+        setIsProductTwoLoading(false); // Set loading false after fetching
+      }
+    };
+    const fetchProductDataThree = async () => {
+      if (!lang) return; // Do not fetch if lang is not set yet
+      setIsProductThreeLoading(true);
+      try {
+        const response = await fetch(
+          `/api/dashboard/${lang === "polish" ? "productpol" : "product"}?${
+            lang === "polish" ? "pagepolId" : "pageId"
+          }=3`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch product data");
+        }
+
+        const data = await response.json();
+
+        if (data.status === "Success" && Array.isArray(data.data)) {
+          setProductThreeData(data.data); // Set products if response is valid
+        } else {
+          setError("Failed to load products");
+        }
+      } catch (error) {
+        setError(error.message); // Handle error
+      } finally {
+        setIsProductThreeLoading(false); // Set loading false after fetching
+      }
+    };
+
     fetchProductData();
     fetchProductDataTwo();
     fetchProductDataThree();

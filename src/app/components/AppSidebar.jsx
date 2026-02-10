@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Collapsible,
   CollapsibleContent,
@@ -21,8 +23,20 @@ import {
 import { ChevronRight, LogOut } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function AppSidebar() {
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // Remove any authentication tokens
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("lang");
+    // Redirect to login
+    router.push("/login");
+  };
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -33,6 +47,7 @@ export default function AppSidebar() {
               alt="hydro-innov"
               width={120}
               height={100}
+              priority
             />
           </abbr>
         </Link>
@@ -78,8 +93,9 @@ export default function AppSidebar() {
                   </SidebarMenuSub>
                 </CollapsibleContent>
               </Collapsible>
-              {/* collapsible content pages start */}
-              {/* collapsible content pages start */}
+              {/* collapsible content pages end */}
+              
+              {/* collapsible content pages polish start */}
               <Collapsible className="group/collapsible">
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
@@ -115,7 +131,8 @@ export default function AppSidebar() {
                   </SidebarMenuSub>
                 </CollapsibleContent>
               </Collapsible>
-              {/* collapsible content pages start */}
+              {/* collapsible content pages polish end */}
+              
               {/* collapsible product pages start */}
               <Collapsible className="group/collapsible">
                 <SidebarMenuItem>
@@ -153,7 +170,8 @@ export default function AppSidebar() {
                 </CollapsibleContent>
               </Collapsible>
               {/* collapsible product pages end */}
-              {/* collapsible product pages start */}
+              
+              {/* collapsible product pages polish start */}
               <Collapsible className="group/collapsible">
                 <SidebarMenuItem>
                   <CollapsibleTrigger asChild>
@@ -189,20 +207,19 @@ export default function AppSidebar() {
                   </SidebarMenuSub>
                 </CollapsibleContent>
               </Collapsible>
-              {/* collapsible product pages end */}
-              {/* collapsible order pages start */}
+              {/* collapsible product pages polish end */}
+              
               <SidebarMenuItem>
                 <Link href={"/dashboard"}>
                   <SidebarMenuButton>Orders</SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
-              {/* collapsible order pages end */}
+              
               <SidebarMenuItem>
                 <Link href={"/dashboard/consultations"}>
                   <SidebarMenuButton>Consultations</SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
-              {/* collapsible consultation pages end */}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -210,12 +227,13 @@ export default function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton>
-              <SignedIn>
-                <LogOut />
-                <SignOutButton />
-              </SignedIn>
-            </SidebarMenuButton>
+            <button
+              onClick={handleLogout}
+              className="w-full flex items-center gap-2 p-2 text-sm hover:bg-gray-100 rounded transition-colors"
+            >
+              <LogOut size={16} />
+              Logout
+            </button>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
