@@ -10,49 +10,20 @@ import ThirdSec from "../components/ThirdSec";
 import getThirdSec from "../lib/getThirdSec";
 import BlackFooter from "../components/BlackFooter";
 import langData from "../lib/langData";
-
-export const metadata = {
-  metadataBase: new URL("https://hydroinnov.com"),
-  title: "Solar Panel Solutions | Hydroinnov Renewable Energy",
-  description: "Explore Hydroinnov’s solar panel solutions for sustainable energy. Efficient, industrial-grade solar systems designed to optimize performance and reduce costs.",
-  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    title: "Solar Panel Solutions | Hydroinnov Renewable Energy",
-    description: "Explore Hydroinnov’s solar panel solutions for sustainable energy. Efficient, industrial-grade solar systems designed to optimize performance and reduce costs.",
-    url: "https://hydroinnov.com/solarpanels",
-    siteName: "Hydroinnov Poland",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,  
-        height: 630,
-        alt: "Hydroinnov Poland - Innovative Water Solutions",
-      },
-    ],
-    locale: "pl_PL", 
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Solar Panel Solutions | Hydroinnov Renewable Energy",
-    description: "Explore Hydroinnov’s solar panel solutions for sustainable energy. Efficient, industrial-grade solar systems designed to optimize performance and reduce costs.",
-    images: ["/og-image.jpg"],
-  },
-}
-
+import Head from "next/head";
 
 const Page = () => {
+  // metadata section for Solar Panel Solutions page
+  const metadata = {
+    title: "Solar Panel Solutions | Hydroinnov Renewable Energy",
+    description:
+      "Explore Hydroinnov's solar panel solutions for sustainable energy. Efficient, industrial-grade solar systems designed to optimize performance and reduce costs.",
+    keywords:
+      "solar panel solutions, renewable energy systems, industrial solar panels, sustainable energy, photovoltaic systems, solar power optimization, energy cost reduction, Hydroinnov solar, Poland solar energy",
+    ogImage: "/og-image.jpg", 
+    url: "https://hydroinnov.com/solarpanels",
+  };
+
   const [loading, setLoading] = useState(true);
   const [allData, setAllData] = useState(null);
   const [thirdSection, setthirdSection] = useState(null);
@@ -184,6 +155,27 @@ const Page = () => {
 
   return (
     <>
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={metadata.url} />
+        <meta property="og:image" content={metadata.ogImage} />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={metadata.ogImage} />
+
+        {/* Canonical */}
+        <link rel="canonical" href={metadata.url} />
+      </Head>
       {/* sec 1 */}
       <Header />
       <div className="w-full h-screen relative">

@@ -5,48 +5,19 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
+import Head from "next/head";
 
-export const metadata = {
-  metadataBase: new URL("https://hydroinnov.com"),
-  title: "Hydroinnov Micro Inverter | Efficient Solar Conversion",
-  description: "Boost your solar system efficiency with Hydroinnov Micro Inverter. High-performance, reliable energy conversion for residential and industrial solar setups.",
-  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    title: "Hydroinnov Micro Inverter | Efficient Solar Conversion",
-    description: "Boost your solar system efficiency with Hydroinnov Micro Inverter. High-performance, reliable energy conversion for residential and industrial solar setups.",
-    url: "https://hydroinnov.com/solarpanels/micro-inverter",
-    siteName: "Hydroinnov Poland",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,  
-        height: 630,
-        alt: "Hydroinnov Poland - Innovative Water Solutions",
-      },
-    ],
-    locale: "pl_PL", 
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hydroinnov Micro Inverter | Efficient Solar Conversion",
-    description: "Boost your solar system efficiency with Hydroinnov Micro Inverter. High-performance, reliable energy conversion for residential and industrial solar setups.",
-    images: ["/og-image.jpg"],
-  },
-}
 
 const Microinverter = () => {
+  // metadata section for Hydroinnov Micro Inverter page
+const metadata = {
+  title: "Hydroinnov Micro Inverter | Efficient Solar Conversion",
+  description: "Boost your solar system efficiency with Hydroinnov Micro Inverter. High-performance, reliable energy conversion for residential and industrial solar setups.",
+  keywords: "micro inverter, solar inverter, efficient energy conversion, solar power inverter, Hydroinnov inverter, residential solar inverter, industrial solar inverter, DC to AC conversion, solar system efficiency, Poland solar inverter",
+  ogImage: "/og-image.jpg", 
+  url: "https://hydroinnov.com/solarpanels/micro-inverter",
+};
+
   const [lang, setLang] = useState("polish");
   const [mounted, setMounted] = useState(false);
 
@@ -190,6 +161,28 @@ const Microinverter = () => {
   if (!mounted) return null;
 
   return (
+    <>
+    <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={metadata.url} />
+        <meta property="og:image" content={metadata.ogImage} />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={metadata.ogImage} />
+
+        {/* Canonical */}
+        <link rel="canonical" href={metadata.url} />
+      </Head>
     <div className="min-h-screen bg-white">
       <Header />
 
@@ -391,7 +384,7 @@ const Microinverter = () => {
           </div>
         </div>
       </div>
-    </div>
+    </div></>
   );
 };
 

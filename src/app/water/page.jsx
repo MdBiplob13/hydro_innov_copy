@@ -10,48 +10,20 @@ import ThirdSec from "../components/ThirdSec";
 import getThirdSec from "../lib/getThirdSec";
 import BlackFooter from "../components/BlackFooter";
 import langData from "../lib/langData";
-
-export const metadata = {
-  metadataBase: new URL("https://hydroinnov.com"),
-  title: "Sustainable Water Management | Hydroinnov",
-  description: "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
-  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    title: "Sustainable Water Management | Hydroinnov",
-    description: "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
-    url: "https://hydroinnov.com/water",
-    siteName: "Hydroinnov Poland",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,  
-        height: 630,
-        alt: "Hydroinnov Poland - Innovative Water Solutions",
-      },
-    ],
-    locale: "pl_PL", 
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sustainable Water Management | Hydroinnov",
-    description: "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
-    images: ["/og-image.jpg"],
-  },
-}
+import Head from "next/head";
 
 const Page = () => {
+  // metadata section for Water Management page
+  const metadata = {
+    title: "Sustainable Water Management | Hydroinnov",
+    description:
+      "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
+    keywords:
+      "sustainable water management, water treatment solutions, water systems Poland, Hydroinnov water, innovative water engineering, water filtration Poland, advanced water treatment, sustainable water systems, water purification, Poland water solutions",
+    ogImage: "/og-image.jpg",
+    url: "https://hydroinnov.com/water",
+  };
+
   const [allData, setAllData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [thirdSection, setthirdSection] = useState(null);
@@ -185,6 +157,27 @@ const Page = () => {
   }
   return (
     <>
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={metadata.url} />
+        <meta property="og:image" content={metadata.ogImage} />
+        <meta property="og:type" content="website" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={metadata.ogImage} />
+
+        {/* Canonical */}
+        <link rel="canonical" href={metadata.url} />
+      </Head>
       {/* sec 1 */}
       <Header />
       <div className="w-full h-screen relative">

@@ -5,49 +5,22 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
+import Head from "next/head";
 
-export const metadata = {
-  metadataBase: new URL("https://hydroinnov.com"),
-  title: "Home Ventilation Solutions | Fresh & Efficient HVAC | Hydroinnov",
-  description: "Improve indoor air quality with Hydroinnov home ventilation solutions. Energy-efficient, reliable systems designed for healthier, comfortable residential living.",
-  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    title: "Home Ventilation Solutions | Fresh & Efficient HVAC | Hydroinnov",
-    description: "Improve indoor air quality with Hydroinnov home ventilation solutions. Energy-efficient, reliable systems designed for healthier, comfortable residential living.",
-    url: "https://hydroinnov.com/hvac/home-ventilation",
-    siteName: "Hydroinnov Poland",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,  
-        height: 630,
-        alt: "Hydroinnov Poland - Innovative Water Solutions",
-      },
-    ],
-    locale: "pl_PL", 
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Home Ventilation Solutions | Fresh & Efficient HVAC | Hydroinnov",
-    description: "Improve indoor air quality with Hydroinnov home ventilation solutions. Energy-efficient, reliable systems designed for healthier, comfortable residential living.",
-    images: ["/og-image.jpg"],
-  },
-}
 
 
 const HomeVentilation = () => {
+  // metadata section for Home Ventilation Solutions page
+  const metadata = {
+    title: "Home Ventilation Solutions | Fresh & Efficient HVAC | Hydroinnov",
+    description:
+      "Improve indoor air quality with Hydroinnov home ventilation solutions. Energy-efficient, reliable systems designed for healthier, comfortable residential living.",
+    keywords:
+      "home ventilation, residential ventilation systems, fresh air systems, energy-efficient home ventilation, indoor air quality, house ventilation, HVAC for homes, healthy home solutions, Hydroinnov ventilation",
+    ogImage: "/og-image.jpg", 
+    url: "https://hydroinnov.com/hvac/home-ventilation",
+  };
+
   const [lang, setLang] = useState("polish");
   const [mounted, setMounted] = useState(false);
 
@@ -195,219 +168,257 @@ const HomeVentilation = () => {
   };
 
   const sidebarLinks = [
-    { name: "Commercial Ventilation", polishName: "Wentylacja Komercyjna", link: "/hvac/commercial-ventilation" },
+    {
+      name: "Commercial Ventilation",
+      polishName: "Wentylacja Komercyjna",
+      link: "/hvac/commercial-ventilation",
+    },
     {
       name: "Commercial Air Conditioning",
       polishName: "Klimatyzacja Komercyjna",
       link: "/hvac/commercial-air-conditioning",
     },
-    { name: "Home Air Conditioning", polishName: "Klimatyzacja Domowa", link: "/hvac/home-air-conditioning" },
-    { name: "Smart Home System", polishName: "System inteligentnego domu", link: "/hvac/smart-home-system" },
+    {
+      name: "Home Air Conditioning",
+      polishName: "Klimatyzacja Domowa",
+      link: "/hvac/home-air-conditioning",
+    },
+    {
+      name: "Smart Home System",
+      polishName: "System inteligentnego domu",
+      link: "/hvac/smart-home-system",
+    },
   ];
 
   const currentContent = content[lang];
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
+    <>
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
 
+        {/* Open Graph */}
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={metadata.url} />
+        <meta property="og:image" content={metadata.ogImage} />
+        <meta property="og:type" content="website" />
 
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        {/* Breadcrumb */}
-        <nav className="mb-8">
-          <ol className="flex items-center text-sm text-gray-600">
-            <li>
-              <Link href="/" className="hover:text-blue-600">
-                {lang === "polish" ? "Strona główna" : "Home"}
-              </Link>
-            </li>
-            <li className="mx-2">/</li>
-            <li>
-              <Link href="/hvac" className="hover:text-blue-600">
-                HVAC
-              </Link>
-            </li>
-            <li className="mx-2">/</li>
-            <li className="text-gray-900 font-medium">
-              {lang === "polish" ? "Wentylacja domowa" : "Home Ventilation"}
-            </li>
-          </ol>
-        </nav>
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.title} />
+        <meta name="twitter:description" content={metadata.description} />
+        <meta name="twitter:image" content={metadata.ogImage} />
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Main Content */}
-          <div className="lg:w-2/3">
-            {/* Hero Image */}
-            <div className="mb-8">
-              <div className="relative h-80 w-full rounded-lg overflow-hidden">
-                <Image
-                  src="/images/home-ventilation.jpg"
-                  alt={currentContent.title}
-                  fill
-                  className="object-cover"
-                  priority
-                />
+        {/* Canonical */}
+        <link rel="canonical" href={metadata.url} />
+      </Head>
+      <div className="min-h-screen bg-white">
+        <Header />
+
+        <div className="max-w-6xl mx-auto px-4 py-8">
+          {/* Breadcrumb */}
+          <nav className="mb-8">
+            <ol className="flex items-center text-sm text-gray-600">
+              <li>
+                <Link href="/" className="hover:text-blue-600">
+                  {lang === "polish" ? "Strona główna" : "Home"}
+                </Link>
+              </li>
+              <li className="mx-2">/</li>
+              <li>
+                <Link href="/hvac" className="hover:text-blue-600">
+                  HVAC
+                </Link>
+              </li>
+              <li className="mx-2">/</li>
+              <li className="text-gray-900 font-medium">
+                {lang === "polish" ? "Wentylacja domowa" : "Home Ventilation"}
+              </li>
+            </ol>
+          </nav>
+
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Main Content */}
+            <div className="lg:w-2/3">
+              {/* Hero Image */}
+              <div className="mb-8">
+                <div className="relative h-80 w-full rounded-lg overflow-hidden">
+                  <Image
+                    src="/images/home-ventilation.jpg"
+                    alt={currentContent.title}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              </div>
+
+              {/* Title */}
+              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                {currentContent.title}
+              </h1>
+
+              {/* Hero Text */}
+              <p className="text-gray-700 leading-relaxed mb-10">
+                {currentContent.heroText}
+              </p>
+
+              {/* Benefits Section */}
+              <div className="mb-10">
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">
+                  {currentContent.sections.benefits.title}
+                </h2>
+
+                <ol className="list-decimal pl-6 space-y-6 text-gray-700 leading-relaxed">
+                  {currentContent.sections.benefits.points.map(
+                    (point, index) => (
+                      <li key={index}>
+                        <p className="font-semibold mb-1">{point.title}</p>
+                        <p>{point.text}</p>
+                      </li>
+                    ),
+                  )}
+                </ol>
+              </div>
+
+              {/* Tailored Solutions Section */}
+              <div className="mb-10">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                  {currentContent.sections.tailoredSolutions.title}
+                </h2>
+
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  {currentContent.sections.tailoredSolutions.text1}
+                </p>
+
+                <p className="text-gray-700 leading-relaxed">
+                  {currentContent.sections.tailoredSolutions.text2}
+                </p>
+              </div>
+
+              {/* Why Hydro Innov Section */}
+              <div className="mb-10">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                  {currentContent.sections.whyHydro.title}
+                </h2>
+
+                <ul className="list-disc pl-6 space-y-3 text-gray-700 leading-relaxed">
+                  {currentContent.sections.whyHydro.points.map(
+                    (point, index) => (
+                      <li key={index}>{point}</li>
+                    ),
+                  )}
+                </ul>
+              </div>
+
+              {/* Contact Section */}
+              <div className="mb-10">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                  {currentContent.sections.contact.title}
+                </h2>
+
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  {currentContent.sections.contact.text}
+                </p>
+
+                <p className="text-gray-700 leading-relaxed">
+                  {currentContent.sections.contact.company}
+                  <br />
+                  {currentContent.sections.contact.address}
+                  <br />
+                  {currentContent.sections.contact.city}
+                  <br />
+                  Email: {currentContent.sections.contact.email}
+                </p>
+              </div>
+
+              {/* Partner Section */}
+              <div className="mb-10">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                  {currentContent.sections.partner.title}
+                </h2>
+
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  {currentContent.sections.partner.text}
+                </p>
+
+                <p className="text-gray-700 leading-relaxed">
+                  {currentContent.sections.partner.finalText}
+                </p>
               </div>
             </div>
 
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              {currentContent.title}
-            </h1>
-
-            {/* Hero Text */}
-            <p className="text-gray-700 leading-relaxed mb-10">
-              {currentContent.heroText}
-            </p>
-
-            {/* Benefits Section */}
-            <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                {currentContent.sections.benefits.title}
-              </h2>
-
-              <ol className="list-decimal pl-6 space-y-6 text-gray-700 leading-relaxed">
-                {currentContent.sections.benefits.points.map((point, index) => (
-                  <li key={index}>
-                    <p className="font-semibold mb-1">{point.title}</p>
-                    <p>{point.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* Tailored Solutions Section */}
-            <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                {currentContent.sections.tailoredSolutions.title}
-              </h2>
-
-              <p className="text-gray-700 leading-relaxed mb-4">
-                {currentContent.sections.tailoredSolutions.text1}
-              </p>
-
-              <p className="text-gray-700 leading-relaxed">
-                {currentContent.sections.tailoredSolutions.text2}
-              </p>
-            </div>
-
-            {/* Why Hydro Innov Section */}
-            <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                {currentContent.sections.whyHydro.title}
-              </h2>
-
-              <ul className="list-disc pl-6 space-y-3 text-gray-700 leading-relaxed">
-                {currentContent.sections.whyHydro.points.map((point, index) => (
-                  <li key={index}>{point}</li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Contact Section */}
-            <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                {currentContent.sections.contact.title}
-              </h2>
-
-              <p className="text-gray-700 leading-relaxed mb-4">
-                {currentContent.sections.contact.text}
-              </p>
-
-              <p className="text-gray-700 leading-relaxed">
-                {currentContent.sections.contact.company}
-                <br />
-                {currentContent.sections.contact.address}
-                <br />
-                {currentContent.sections.contact.city}
-                <br />
-                Email: {currentContent.sections.contact.email}
-              </p>
-            </div>
-
-            {/* Partner Section */}
-            <div className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                {currentContent.sections.partner.title}
-              </h2>
-
-              <p className="text-gray-700 leading-relaxed mb-4">
-                {currentContent.sections.partner.text}
-              </p>
-
-              <p className="text-gray-700 leading-relaxed">
-                {currentContent.sections.partner.finalText}
-              </p>
-            </div>
-          </div>
-
-          {/* Sidebar */}
-          <div className="lg:w-1/3">
-            <div className="sticky top-8 bg-gray-50 rounded-lg p-6 border border-gray-200">
-              <h3 className="text-lg font-semibold mb-4">
-                {lang === "polish" ? "Powiązane Usługi" : "Related Services"}
-              </h3>
-              <ul className="space-y-3">
-                {sidebarLinks.map((item, i) => (
-                  <li key={i}>
-                    <Link
-                      href={item.link}
-                      className="flex items-center p-3 rounded hover:bg-white hover:shadow-sm transition-all duration-200 border border-transparent hover:border-gray-300"
-                    >
-                      <span className="flex-1 font-medium text-gray-700 hover:text-blue-600">
-                        {lang === "polish" ? item.polishName : item.name}
-                      </span>
-                      <svg
-                        className="w-4 h-4 text-gray-400 ml-2"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+            {/* Sidebar */}
+            <div className="lg:w-1/3">
+              <div className="sticky top-8 bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <h3 className="text-lg font-semibold mb-4">
+                  {lang === "polish" ? "Powiązane Usługi" : "Related Services"}
+                </h3>
+                <ul className="space-y-3">
+                  {sidebarLinks.map((item, i) => (
+                    <li key={i}>
+                      <Link
+                        href={item.link}
+                        className="flex items-center p-3 rounded hover:bg-white hover:shadow-sm transition-all duration-200 border border-transparent hover:border-gray-300"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                        <span className="flex-1 font-medium text-gray-700 hover:text-blue-600">
+                          {lang === "polish" ? item.polishName : item.name}
+                        </span>
+                        <svg
+                          className="w-4 h-4 text-gray-400 ml-2"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            {/* Contact Info in Sidebar */}
-            <div className="sticky top-[calc(8rem+300px)] mt-6 bg-blue-50 rounded-lg p-6 border border-blue-200">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                {lang === "polish" ? "Kontakt" : "Contact"}
-              </h3>
-              <div className="space-y-3">
-                <div>
-                  <p className="font-medium text-gray-700">
-                    {currentContent.sections.contact.company}
-                  </p>
-                  <p className="text-gray-600 text-sm mt-1">
-                    {currentContent.sections.contact.address}
-                    <br />
-                    {currentContent.sections.contact.city}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-medium text-gray-700">Email</p>
-                  <a
-                    href={`mailto:${currentContent.sections.contact.email}`}
-                    className="text-blue-600 hover:text-blue-800 text-sm"
-                  >
-                    {currentContent.sections.contact.email}
-                  </a>
+              {/* Contact Info in Sidebar */}
+              <div className="sticky top-[calc(8rem+300px)] mt-6 bg-blue-50 rounded-lg p-6 border border-blue-200">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                  {lang === "polish" ? "Kontakt" : "Contact"}
+                </h3>
+                <div className="space-y-3">
+                  <div>
+                    <p className="font-medium text-gray-700">
+                      {currentContent.sections.contact.company}
+                    </p>
+                    <p className="text-gray-600 text-sm mt-1">
+                      {currentContent.sections.contact.address}
+                      <br />
+                      {currentContent.sections.contact.city}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-700">Email</p>
+                    <a
+                      href={`mailto:${currentContent.sections.contact.email}`}
+                      className="text-blue-600 hover:text-blue-800 text-sm"
+                    >
+                      {currentContent.sections.contact.email}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
