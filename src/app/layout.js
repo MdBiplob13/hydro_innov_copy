@@ -9,9 +9,9 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL("https://hydroinnov.com"),
-  title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-  description: "Transforming water, solar energy, and HVAC systems with cutting-edge technology for a healthier, more sustainable tomorrow.",
-  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions",
+  title: "Hydro Innovative Solutions | Hydroinnov Poland",
+  description: "Discover advanced hydro innovative solutions in Poland. Hydroinnov delivers sustainable water technology and engineering solutions. Contact us today.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
   robots: {
     index: true,
     follow: true,
@@ -24,28 +24,28 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-    description: "Transforming water, solar energy, and HVAC systems with cutting-edge technology",
+    title: "Hydro Innovative Solutions | Hydroinnov Poland",
+    description: "Discover advanced hydro innovative solutions in Poland. Hydroinnov delivers sustainable water technology and engineering solutions. Contact us today.",
     url: "https://hydroinnov.com",
-    siteName: "Hydro Innov",
+    siteName: "Hydroinnov Poland",
     images: [
       {
         url: "/og-image.jpg",
-        width: 400,
-        height: 400,
-        alt: "Hydro Innov - Innovative Solutions",
+        width: 1200,  // Recommended: 1200x630 for better social sharing
+        height: 630,
+        alt: "Hydroinnov Poland - Innovative Water Solutions",
       },
     ],
-    locale: "en_US",
+    locale: "pl_PL", // Changed to Polish locale since it's Poland-focused
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-    description: "Transforming water, solar energy, and HVAC systems",
+    title: "Hydro Innovative Solutions | Hydroinnov Poland",
+    description: "Discover advanced hydro innovative solutions in Poland. Hydroinnov delivers sustainable water technology and engineering solutions. Contact us today.",
     images: ["/og-image.jpg"],
   },
-};
+}
 
 export default function RootLayout({ children }) {
   return (

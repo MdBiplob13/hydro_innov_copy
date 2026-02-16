@@ -6,6 +6,47 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 
+export const metadata = {
+  metadataBase: new URL("https://hydroinnov.com"),
+  title: "Commercial Air Conditioning | Hydroinnov HVAC Solutions",
+  description: "Hydroinnov commercial air conditioning systems provide efficient cooling, energy savings, and reliable performance for offices, industrial, and commercial spaces.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    title: "Commercial Air Conditioning | Hydroinnov HVAC Solutions",
+    description: "Hydroinnov commercial air conditioning systems provide efficient cooling, energy savings, and reliable performance for offices, industrial, and commercial spaces.",
+    url: "https://hydroinnov.com/hvac/commercial-air-conditioning",
+    siteName: "Hydroinnov Poland",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,  
+        height: 630,
+        alt: "Hydroinnov Poland - Innovative Water Solutions",
+      },
+    ],
+    locale: "pl_PL", 
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Commercial Air Conditioning | Hydroinnov HVAC Solutions",
+    description: "Hydroinnov commercial air conditioning systems provide efficient cooling, energy savings, and reliable performance for offices, industrial, and commercial spaces.",
+    images: ["/og-image.jpg"],
+  },
+}
+
+
 const CommercialAirConditioning = () => {
   const [lang, setLang] = useState("polish");
   const [mounted, setMounted] = useState(false);

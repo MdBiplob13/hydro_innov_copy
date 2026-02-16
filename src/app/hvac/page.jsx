@@ -10,6 +10,46 @@ import ThirdSec from "../components/ThirdSec";
 import getThirdSec from "../lib/getThirdSec";
 import BlackFooter from "../components/BlackFooter";
 import langData from "../lib/langData";
+export const metadata = {
+  metadataBase: new URL("https://hydroinnov.com"),
+  title: "BioFloat Biological Water Solution | Hydroinnov",
+  description: "BioFloat is an eco-friendly biological water treatment solution designed to enhance purification efficiency and support sustainable aquatic system performance.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    title: "BioFloat Biological Water Solution | Hydroinnov",
+    description: "BioFloat is an eco-friendly biological water treatment solution designed to enhance purification efficiency and support sustainable aquatic system performance.",
+    url: "https://hydroinnov.com/water",
+    siteName: "Hydroinnov Poland",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,  
+        height: 630,
+        alt: "Hydroinnov Poland - Innovative Water Solutions",
+      },
+    ],
+    locale: "pl_PL", 
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BioFloat Biological Water Solution | Hydroinnov",
+    description: "BioFloat is an eco-friendly biological water treatment solution designed to enhance purification efficiency and support sustainable aquatic system performance.",
+    images: ["/og-image.jpg"],
+  },
+}
+
 
 const Page = () => {
   const [loading, setLoading] = useState(true);

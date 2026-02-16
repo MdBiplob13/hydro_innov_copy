@@ -11,6 +11,46 @@ import getThirdSec from "../lib/getThirdSec";
 import BlackFooter from "../components/BlackFooter";
 import langData from "../lib/langData";
 
+export const metadata = {
+  metadataBase: new URL("https://hydroinnov.com"),
+  title: "Sustainable Water Management | Hydroinnov",
+  description: "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    title: "Sustainable Water Management | Hydroinnov",
+    description: "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
+    url: "https://hydroinnov.com/water",
+    siteName: "Hydroinnov Poland",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,  
+        height: 630,
+        alt: "Hydroinnov Poland - Innovative Water Solutions",
+      },
+    ],
+    locale: "pl_PL", 
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sustainable Water Management | Hydroinnov",
+    description: "Explore advanced water treatment solutions by Hydroinnov in Poland. We deliver sustainable water systems and innovative engineering solutions. Learn more today.",
+    images: ["/og-image.jpg"],
+  },
+}
+
 const Page = () => {
   const [allData, setAllData] = useState(null);
   const [loading, setLoading] = useState(true);

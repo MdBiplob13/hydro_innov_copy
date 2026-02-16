@@ -6,6 +6,47 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 
+export const metadata = {
+  metadataBase: new URL("https://hydroinnov.com"),
+  title: "HexProtect Slim Compact System | Hydroinnov",
+  description: "HexProtect Slim offers compact water protection with precision performance, ideal for space-limited installations requiring reliable system safety.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    title: "HexProtect Slim Compact System | Hydroinnov",
+    description: "HexProtect Slim offers compact water protection with precision performance, ideal for space-limited installations requiring reliable system safety.",
+    url: "https://hydroinnov.com/water/hexprotect-slim",
+    siteName: "Hydroinnov Poland",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,  
+        height: 630,
+        alt: "Hydroinnov Poland - Innovative Water Solutions",
+      },
+    ],
+    locale: "pl_PL", 
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HexProtect Slim Compact System | Hydroinnov",
+    description: "HexProtect Slim offers compact water protection with precision performance, ideal for space-limited installations requiring reliable system safety.",
+    images: ["/og-image.jpg"],
+  },
+}
+
+
 const HexprotectSlim = () => {
   const [lang, setLang] = useState("polish");
   const [mounted, setMounted] = useState(false);

@@ -6,6 +6,46 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 
+export const metadata = {
+  metadataBase: new URL("https://hydroinnov.com"),
+  title: "Armor Ball Impact Protection | Hydroinnov",
+  description: "Armor Ball is a high-durability water impact protection system engineered to improve hydraulic stability, reduce damage risk, and enhance system longevity.",
+  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    title: "Armor Ball Impact Protection | Hydroinnov",
+    description: "Armor Ball is a high-durability water impact protection system engineered to improve hydraulic stability, reduce damage risk, and enhance system longevity.",
+    url: "https://hydroinnov.com/water/armor-ball",
+    siteName: "Hydroinnov Poland",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,  
+        height: 630,
+        alt: "Hydroinnov Poland - Innovative Water Solutions",
+      },
+    ],
+    locale: "pl_PL", 
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Armor Ball Impact Protection | Hydroinnov",
+    description: "Armor Ball is a high-durability water impact protection system engineered to improve hydraulic stability, reduce damage risk, and enhance system longevity.",
+    images: ["/og-image.jpg"],
+  },
+}
+
 const ArmorBall = () => {
   const [lang, setLang] = useState("polish");
   const [mounted, setMounted] = useState(false);
