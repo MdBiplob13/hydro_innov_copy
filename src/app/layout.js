@@ -4,14 +4,20 @@ import { Toaster } from "sonner";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["100","200","300","400","500","600","700","800","900"],
 });
 
 export const metadata = {
   metadataBase: new URL("https://hydroinnov.com"),
-  title: "Hydro Innovative Solutions | Hydroinnov Poland",
-  description: "Discover advanced hydro innovative solutions in Poland. Hydroinnov delivers sustainable water technology and engineering solutions. Contact us today.",
-  keywords: "water filtration, solar panels, HVAC systems, renewable energy, home solutions, hydroinnov, poland",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
+  description:
+    "Transforming water, solar energy, and HVAC systems with cutting-edge technology for a healthier, more sustainable tomorrow.",
+
   robots: {
     index: true,
     follow: true,
@@ -23,33 +29,38 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
+
   openGraph: {
-    title: "Hydro Innovative Solutions | Hydroinnov Poland",
-    description: "Discover advanced hydro innovative solutions in Poland. Hydroinnov delivers sustainable water technology and engineering solutions. Contact us today.",
-    url: "https://hydroinnov.com",
-    siteName: "Hydroinnov Poland",
+    title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
+    description:
+      "Transforming water, solar energy, and HVAC systems with cutting-edge technology",
+    url: "/",
+    siteName: "Hydro Innov",
     images: [
       {
         url: "/og-image.jpg",
-        width: 1200,  // Recommended: 1200x630 for better social sharing
-        height: 630,
-        alt: "Hydroinnov Poland - Innovative Water Solutions",
+        width: 400,
+        height: 400,
+        alt: "Hydro Innov - Innovative Solutions",
       },
     ],
-    locale: "pl_PL", // Changed to Polish locale since it's Poland-focused
+    locale: "en_US",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Hydro Innovative Solutions | Hydroinnov Poland",
-    description: "Discover advanced hydro innovative solutions in Poland. Hydroinnov delivers sustainable water technology and engineering solutions. Contact us today.",
+    title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
+    description:
+      "Transforming water, solar energy, and HVAC systems",
     images: ["/og-image.jpg"],
   },
-}
+};
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      
       <body className={`${inter.className} antialiased`}>
         {children}
         <Toaster richColors position="top-right" />
