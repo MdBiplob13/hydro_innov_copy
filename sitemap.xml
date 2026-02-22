@@ -1,62 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <url>
+    <loc>https://hydroinnov.com/</loc>
+    <lastmod>2026-02-22</lastmod>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://hydroinnov.com/location</loc>
+    <lastmod>2026-02-22</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://hydroinnov.com/contact</loc>
+    <lastmod>2026-02-22</lastmod>
+    <priority>0.80</priority>
+  </url>
 
-<url>
-  <loc>https://hydroinnov.com/</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/water</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/solarpanels</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/hvac</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/water/order</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/solarpanels/order</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/hvac/order</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/legal</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/contact</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://hydroinnov.com/location</loc>
-  <lastmod>2026-02-13T06:15:32+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
+  <url><loc>https://hydroinnov.com/water/hexprotect-aqua</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/water/rhombo-hexoshield</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/water/armor-ball</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/water/biofloat</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/water/hexprotect-slim</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
 
+  <url><loc>https://hydroinnov.com/solarpanels/solar-panel</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/solarpanels/micro-inverter</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/solarpanels/power-bank</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+
+  <url><loc>https://hydroinnov.com/hvac/commercial-ventilation</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/commercial-air-conditioning</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/home-air-conditioning</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/home-ventilation</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/smart-home-system</loc><lastmod>2026-02-22</lastmod><priority>0.70</priority></url>
+
+  <url><loc>https://hydroinnov.com/solarpanels/polish/mikroinwerter</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+  <url><loc>https://hydroinnov.com/solarpanels/polish/power-bank</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/polish/wentylacja-komercyjna</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/polish/komercyjna-klimatyzacja</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/polish/wentylacja-domowa</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/polish/klimatyzacja-domowa</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/polish/system-inteligentnego-domu</loc><lastmod>2026-02-22</lastmod><priority>0.60</priority></url>
+
+  <url><loc>https://hydroinnov.com/water-virtual-consultations</loc><lastmod>2026-02-22</lastmod><priority>0.50</priority></url>
+  <url><loc>https://hydroinnov.com/water/order</loc><lastmod>2026-02-22</lastmod><priority>0.50</priority></url>
+  <url><loc>https://hydroinnov.com/solarpanels/order</loc><lastmod>2026-02-22</lastmod><priority>0.50</priority></url>
+  <url><loc>https://hydroinnov.com/solar-virtual-consultations</loc><lastmod>2026-02-22</lastmod><priority>0.50</priority></url>
+  <url><loc>https://hydroinnov.com/hvac/order</loc><lastmod>2026-02-22</lastmod><priority>0.50</priority></url>
+  <url><loc>https://hydroinnov.com/hvac-virtual-consultations</loc><lastmod>2026-02-22</lastmod><priority>0.50</priority></url>
+
+  <url>
+    <loc>https://hydroinnov.com/legal</loc>
+    <lastmod>2026-02-22</lastmod>
+    <priority>0.30</priority>
+  </url>
 
 </urlset>
