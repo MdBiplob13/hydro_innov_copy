@@ -1,14 +1,12 @@
-// middleware.js
 import { NextResponse } from "next/server";
 
-export function middleware(request) {
-  // Add any custom middleware logic here if needed
+export function middleware(req) {
+  const url = req.nextUrl;
+
+  if (url.searchParams.has("__clerk_handshake")) {
+    url.search = ""; // remove all query params
+    return NextResponse.redirect(url, 301);
+  }
+
   return NextResponse.next();
 }
-
-export const config = {
-  matcher: [
-    // Apply middleware to these routes if needed
-    // "/dashboard/:path*",
-  ],
-};

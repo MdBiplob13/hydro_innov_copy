@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /private/
 Disallow: /temp/
+Disallow: /*__clerk_handshake=
 
 Sitemap: https://hydroinnov.com/sitemap.xml

@@ -4,7 +4,7 @@ import { Toaster } from "sonner";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["100","200","300","400","500","600","700","800","900"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata = {
@@ -21,6 +21,7 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    noimageindex: false,
     googleBot: {
       index: true,
       follow: true,
@@ -51,8 +52,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
-    description:
-      "Transforming water, solar energy, and HVAC systems",
+    description: "Transforming water, solar energy, and HVAC systems",
     images: ["/og-image.jpg"],
   },
 };
@@ -60,7 +60,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      
       <body className={`${inter.className} antialiased`}>
         {children}
         <Toaster richColors position="top-right" />
