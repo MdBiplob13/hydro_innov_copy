@@ -10,6 +10,7 @@ const inter = Inter({
 export const metadata = {
   metadataBase: new URL("https://hydroinnov.com"),
 
+  // ✅ ROOT page canonical ONLY
   alternates: {
     canonical: "/",
   },
@@ -35,7 +36,7 @@ export const metadata = {
     title: "Hydro Innov - Innovative Water, Solar & HVAC Solutions",
     description:
       "Transforming water, solar energy, and HVAC systems with cutting-edge technology",
-    url: "/",
+    url: "https://hydroinnov.com/",
     siteName: "Hydro Innov",
     images: [
       {

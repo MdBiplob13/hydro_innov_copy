@@ -10,6 +10,17 @@ const SmartHomeSystem = () => {
   const [lang, setLang] = useState("polish");
   const [mounted, setMounted] = useState(false);
 
+  // metadata section
+  const metadata = {
+    title: "Smart Home HVAC System | Hydroinnov Intelligent Solutions",
+    description:
+      "Hydroinnov smart home HVAC systems provide intelligent climate control, energy savings, and comfort. Automate your home for efficient and convenient living.",
+    keywords:
+      "smart home HVAC, intelligent climate control, home automation, energy savings, hydroinnov, poland",
+    ogImage: "/og-image.jpg",
+    url: "https://hydroinnov.com/hvac/smart-home-system",
+  };
+
   useEffect(() => {
     setMounted(true);
     const storedLang = localStorage.getItem("lang");
